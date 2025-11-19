@@ -1,0 +1,67 @@
+@import "variables";
+@import "mixins";
+
+.popup {
+  padding: 95px 142px 94px;
+  position: relative;
+  text-align: center;
+  background-color: #FFFFFF;
+  width: 727px;
+  height: 489px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .popup-close {
+    position: absolute;
+    cursor: pointer;
+    top: 30px;
+    right: 30px;
+  }
+
+  .popup-content {
+    .popup-title {
+      @include head-lora-38;
+      margin-bottom: 20px;
+    }
+
+    .popup-form {
+      .popup-inputs {
+        .popup-input {
+          margin-bottom: 5px;
+
+          input {
+            width: 422px;
+          }
+
+          select {
+            appearance: none;
+            width: 422px;
+            color: $blue-text-color;
+          }
+        }
+      }
+
+      .popup-button {
+        margin-top: 20px;
+
+        button.button {
+          width: 422px;
+          padding-top: 15px;
+          padding-bottom: 15px;
+        }
+      }
+    }
+
+    &.popup-content-success {
+      .popup-text {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 130%;
+        color: #1E1A2B;
+        margin-bottom: 40px;
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@import "../../../../assets/styles/auth-form";
+
+.login .container {
+  display: flex;
+  padding-top: 106px;
+  padding-bottom: 92px;
+  align-items: center;
+
+  .auth-checkbox {
+    align-items: center;
+  }
+
+  .page-image {
+    margin-left: 185px;
+  }
+}

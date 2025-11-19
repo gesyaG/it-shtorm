@@ -1,0 +1,60 @@
+@import "../../../../assets/styles/variables";
+
+.article-item {
+  width: 292px;
+  height: 571px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  .article-item-category {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    width: 89px;
+    height: 34px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: #FFFFFF;
+    font-size: 11px;
+    color: $blue-text-color;
+    box-sizing: border-box;
+    border-radius: 5px;
+    text-align: center;
+  }
+
+  .article-item-image {
+    width: 291px;
+    height: 291px;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .article-item-title {
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 20px;
+    color: $blue-text-color;
+  }
+
+  .article-item-text {
+    font-size: 14px;
+    color: $purple-text-color;
+    max-width: 286px;
+    line-height: 130%;
+    margin-bottom: auto;
+  }
+
+  .article-item-button {
+    margin-top: 20px;
+
+    a {
+      font-size: 16px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      color: $blue-text-color;
+    }
+  }
+}

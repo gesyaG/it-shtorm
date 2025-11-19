@@ -1,0 +1,108 @@
+@import "../../../../assets/styles/variables";
+@import "../../../../assets/styles/popup";
+
+.footer {
+  padding-top: 40px;
+  padding-bottom: 54px;
+  background-color: #B9D5FD;
+
+  .container {
+    .footer-top {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+
+      .footer-menu {
+        margin-left: 43px;
+
+        nav ul {
+          margin: 0;
+          padding: 0;
+          display: flex;
+
+          li {
+            margin-right: 20px;
+            list-style: none;
+
+            &.active {
+              color: $blue-text-color;
+            }
+
+            a {
+              color: $purple-text-color;
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+
+    .footer-middle {
+      display: flex;
+      align-items: baseline;
+      gap: 60px;
+      margin-bottom: 6px;
+
+      .footer-block {
+        font-size: 16px;
+
+        .footer-block-head {
+          font-weight: 500;
+          color: $blue-text-color;
+          margin-bottom: 10px;
+
+          &.footer-block-head-social {
+            margin-bottom: 15px;
+          }
+        }
+
+        .footer-block-body {
+          font-size: 16px;
+          color: $purple-text-color;
+
+          &.footer-block-body-email {
+            font-size: 14px;
+          }
+        }
+
+        &.footer-address {
+          .footer-block-body {
+            max-width: 253px;
+            line-height: 130%;
+          }
+        }
+
+        &.footer-phone {
+          a {
+            color: $purple-text-color;
+          }
+
+          .footer-block-body-button {
+            margin-top: 10px;
+
+            button {
+              font-size: 12px;
+              width: 153px;
+              height: 36px;
+            }
+          }
+        }
+
+        .footer-block-body-social {
+          display: flex;
+          align-items: center;
+          gap: 11px;
+
+          a {
+            margin-left: 4px;
+          }
+        }
+      }
+    }
+
+    .footer-bottom {
+      font-size: 16px;
+      color: $blue-text-color;
+    }
+  }
+}

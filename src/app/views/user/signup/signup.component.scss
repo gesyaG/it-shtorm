@@ -1,0 +1,18 @@
+@import "../../../../assets/styles/auth-form";
+
+.signup {
+  .container {
+    padding-top: 123px;
+    padding-bottom: 120px;
+    display: flex;
+    align-items: center;
+
+    .auth-checkbox {
+      align-items: baseline;
+    }
+
+    .page-image {
+      margin-left: 185px;
+    }
+  }
+}

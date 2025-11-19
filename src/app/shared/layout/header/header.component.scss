@@ -1,0 +1,64 @@
+@import "../../../../assets/styles/variables";
+
+.header {
+  padding-top: 40px;
+  padding-bottom: 40px;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+
+    .header-menu {
+      margin-right: 227px;
+      margin-left: 103px;
+
+      nav ul {
+        margin: 0;
+        padding: 0;
+        display: flex;
+
+        li {
+          margin-right: 30px;
+          list-style: none;
+
+          a {
+            color: $purple-text-color;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: $blue-text-color;
+            }
+
+            &.active {
+              color: $blue-text-color;
+            }
+          }
+        }
+      }
+    }
+
+    .header-phone {
+      margin-right: 20px;
+      color: $blue-text-color;
+      cursor: pointer;
+    }
+
+    .header-action {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      cursor: pointer;
+      width: 205px;
+
+      span {
+        margin-left: 9px;
+        color: $purple-text-color;
+      }
+    }
+  }
+}
