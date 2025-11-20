@@ -13,6 +13,7 @@ import {CommentsType} from "../../../../types/comments.type";
 import {DefaultResponseType} from "../../../../types/default-response.type";
 import {HttpErrorResponse} from "@angular/common/http";
 import {CommentActionType} from "../../../../types/comment-action.type";
+import {ArticleBlockType} from "../../../../types/article-block.type";
 
 @Component({
   selector: 'app-detail',
@@ -23,13 +24,13 @@ export class DetailComponent implements OnInit {
 
   relatedArticles: ArticleType[] = [];
   comments: CommentsType[] = [];
-  article!: FullArticleType;
+  article: FullArticleType;
   serverStaticPath = environment.serverStaticPath;
   isLogged: boolean = false;
 
   articleTitle: string = '';
   articleDescription: string = '';
-  articleBlocks: any[] = [];
+  articleBlocks: ArticleBlockType[] = [];
 
   allCommentsCount: number = 0;
   currentOffset: number = 0;
@@ -53,6 +54,19 @@ export class DetailComponent implements OnInit {
     private sanitizer: DomSanitizer
   ) {
     this.isLogged = this.authService.getIsLoggedIn();
+
+    this.article = {
+      text: '',
+      comments: [],
+      commentsCount: 0,
+      id: '',
+      title: '',
+      description: '',
+      image: '',
+      date: '',
+      category: '',
+      url: '',
+    }
   }
 
   ngOnInit(): void {
@@ -332,8 +346,8 @@ export class DetailComponent implements OnInit {
     this.articleBlocks = this.createArticleBlocks(doc);
   }
 
-  private createArticleBlocks(doc: Document): any[] {
-    const blocks = [];
+  private createArticleBlocks(doc: Document): ArticleBlockType[] {
+    const blocks: ArticleBlockType[] = [];
 
     const firstH1 = doc.querySelector('h1');
     const firstP = doc.querySelector('p');
@@ -344,7 +358,7 @@ export class DetailComponent implements OnInit {
 
     if (headings.length > 0) {
       headings.forEach((heading, index) => {
-        const content = [];
+        const content: string[] = [];
         let nextElement = heading.nextElementSibling;
 
         while (nextElement && !nextElement.matches('h2, h3')) {
@@ -353,7 +367,7 @@ export class DetailComponent implements OnInit {
         }
 
         blocks.push({
-          title: heading.textContent?.trim(),
+          title: heading.textContent?.trim() || '',
           content: this.sanitizer.bypassSecurityTrustHtml(content.join(''))
         });
       });

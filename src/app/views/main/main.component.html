@@ -302,11 +302,19 @@
                  && (FooterForm.get('name')?.dirty || FooterForm.get('name')?.touched) ? 'red' : ''}"
                    placeholder="Ваше имя" formControlName="name">
           </div>
+          <div class="auth-input-message" *ngIf="FooterForm.get('name')?.invalid
+                 && (FooterForm.get('name')?.dirty || FooterForm.get('name')?.touched)">
+            Поле обязательно для заполнения.
+          </div>
           <div class="popup-input">
             <input type="text" class="input"
                    [ngStyle]="{'border-color': FooterForm.get('phone')?.invalid
                  && (FooterForm.get('phone')?.dirty || FooterForm.get('phone')?.touched) ? 'red' : ''}"
                    placeholder="Ваш номер телефона" formControlName="phone">
+          </div>
+          <div class="auth-input-message" *ngIf="FooterForm.get('phone')?.invalid
+                 && (FooterForm.get('phone')?.dirty || FooterForm.get('phone')?.touched)">
+            Поле обязательно для заполнения.
           </div>
         </div>
         <div class="popup-button">

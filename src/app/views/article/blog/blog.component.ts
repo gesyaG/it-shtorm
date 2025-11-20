@@ -130,4 +130,11 @@ export class BlogComponent implements OnInit {
       });
     }
   }
+
+  @HostListener('document:click', ['$event'])
+  click(event: Event) {
+    if (this.filterOpen && (event.target as HTMLElement).className.indexOf('blog-filter') === -1) {
+      this.filterOpen = false;
+    }
+  }
 }

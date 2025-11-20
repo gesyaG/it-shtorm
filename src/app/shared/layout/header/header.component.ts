@@ -35,6 +35,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       )
       .subscribe(() => {
         this.updateActiveFragment();
+        this.scrollToFragment();
       });
 
     this.updateActiveFragment();
@@ -59,6 +60,28 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  private scrollToElement(fragment: string): void {
+    const element = document.getElementById(fragment);
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest'
+      });
+    }
+  }
+
+  private scrollToFragment(): void {
+    const tree = this.router.parseUrl(this.router.url);
+    const fragment = tree.fragment;
+
+    if (fragment) {
+      setTimeout(() => {
+        this.scrollToElement(fragment);
+      }, 100);
+    }
   }
 
   private loadUserInfo(): void {
@@ -110,7 +133,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   doLogout(): void {
     this.authService.removeTokens();
     this.authService.userId = null;
-    this.user = null; // Очищаем данные пользователя
+    this.user = null;
     this._snackBar.open("Вы вышли из системы");
     this.router.navigate(['/']);
   }

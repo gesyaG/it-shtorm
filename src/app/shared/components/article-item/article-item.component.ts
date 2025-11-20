@@ -9,10 +9,20 @@ import {environment} from "../../../../environments/environment";
 })
 export class ArticleItemComponent implements OnInit {
 
-  @Input() article!: ArticleType;
+  @Input() article: ArticleType;
   serverStaticPath = environment.serverStaticPath;
 
-  constructor() { }
+  constructor() {
+    this.article = {
+      id: '',
+      title: '',
+      description: '',
+      image: '',
+      date: '',
+      category: '',
+      url: ''
+    }
+  }
 
   ngOnInit(): void {
   }

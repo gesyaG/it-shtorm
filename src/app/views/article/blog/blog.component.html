@@ -41,8 +41,8 @@
                *ngFor="let filterOption of filterOptions"
                (click)="toggleFilterOption(filterOption.value)"
                [class.active]="isFilterActive(filterOption.value)">
-            <span>{{ filterOption.name }}</span>
-            <span class="filter-icon">{{ isFilterActive(filterOption.value) ? '−' : '+' }}</span>
+            <span class="blog-filter-span">{{ filterOption.name }}</span>
+            <span class="blog-filter-span filter-icon">{{ isFilterActive(filterOption.value) ? '−' : '+' }}</span>
           </div>
         </div>
       </div>
